@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;飯野陽太の出社予定&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family: sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { font-size: 20px; border-left: 5px solid #007BFF; padding-left: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tabs { margin: 20px 0; display: flex; gap: 5px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tabs button { flex: 1; padding: 10px; cursor: pointer; border: 1px solid #ccc; background: #f4f4f4; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tabs button.active { background: #007BFF; color: white; border-color: #007BFF; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.view-section { display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.active-section { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>table { width: 100%; border-collapse: collapse; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>th { background: #f8f9fa; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>select { padding: 5px; width: 100%; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn { display: block; width: 100%; padding: 12px; margin-top: 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.save-btn { background: #28a745; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.copy-btn { background: #6c757d; color: white; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-office { color: #d9534f; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.status-remote { color: #0275d8; font-weight: bold; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#share-url-display { word-break: break-all; background: #eee; padding: 10px; font-size: 12px; margin-top: 10px; border-radius: 4px; display: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;飯野陽太の出社予定&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="tab-container" class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="tab-admin" class="active" onclick="switchTab('admin')"&gt;管理者（入力）&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="tab-user" onclick="switchTab('user')"&gt;利用者（閲覧用）&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 管理者画面 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-admin" class="view-section active-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;table id="admin-table"&gt;&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="save-btn btn" onclick="generateShareLink()"&gt;保存して共有URLを作成&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="share-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="share-url-display"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="copy-btn-el" class="copy-btn btn" style="display:none;" onclick="copyToClipboard()"&gt;URLをコピーして送る&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 利用者画面 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="view-user" class="view-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;table id="user-table"&gt;&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="font-size: 12px; color: #666; margin-top: 20px;"&gt;※この画面はURLを受け取った人が見る専用画面です。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const days = ['月', '火', '水', '木', '金'];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const options = ['出社', 'テレワーク'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// URLにデータが含まれているかチェック</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const hash = window.location.hash.substring(1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (hash) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>applyDataFromHash(hash);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switchTab('user'); // データがあれば利用者画面を初期表示</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('tab-container').style.display = 'none'; // 共有時はタブを隠す</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelector('h1').innerText += '（共有版）';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAdminTable();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function switchTab(tab) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.view-section').forEach(el =&gt; el.classList.remove('active-section'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tabs button').forEach(el =&gt; el.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('view-' + tab).classList.add('active-section');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('tab-' + tab).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (tab === 'user') renderUserTable();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderAdminTable() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let html = `&lt;tr&gt;&lt;th&gt;曜日&lt;/th&gt;&lt;th&gt;午前&lt;/th&gt;&lt;th&gt;午後&lt;/th&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>days.forEach((day, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const am = localStorage.getItem(`sch_${i}_am`) || '出社';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pm = localStorage.getItem(`sch_${i}_pm`) || '出社';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;tr&gt;&lt;td&gt;${day}&lt;/td&gt;&lt;td&gt;${createSelect(i, 'am', am)}&lt;/td&gt;&lt;td&gt;${createSelect(i, 'pm', pm)}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('admin-table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function createSelect(i, time, val) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `&lt;select id="s_${i}_${time}"&gt;${options.map(o =&gt; `&lt;option ${o===val?'selected':''}&gt;${o}&lt;/option&gt;`).join('')}&lt;/select&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderUserTable() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let html = `&lt;tr&gt;&lt;th&gt;曜日&lt;/th&gt;&lt;th&gt;午前&lt;/th&gt;&lt;th&gt;午後&lt;/th&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>days.forEach((day, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const am = localStorage.getItem(`sch_${i}_am`) || '-';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pm = localStorage.getItem(`sch_${i}_pm`) || '-';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;tr&gt;&lt;td&gt;${day}&lt;/td&gt;&lt;td class="${am==='出社'?'status-office':'status-remote'}"&gt;${am}&lt;/td&gt;&lt;td class="${pm==='出社'?'status-office':'status-remote'}"&gt;${pm}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('user-table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// データをURLハッシュに変換して保存</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function generateShareLink() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let dataStr = "";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>days.forEach((_, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const am = document.getElementById(`s_${i}_am`).value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pm = document.getElementById(`s_${i}_pm`).value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem(`sch_${i}_am`, am);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>localStorage.setItem(`sch_${i}_pm`, pm);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dataStr += (am === '出社' ? '1' : '0') + (pm === '出社' ? '1' : '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shareUrl = window.location.origin + window.location.pathname + '#' + btoa(dataStr);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const display = document.getElementById('share-url-display');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display.innerText = shareUrl;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('copy-btn-el').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('共有用URLを作成しました。下のボタンからコピーして送ってください。');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function applyDataFromHash(hash) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dataStr = atob(hash);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; days.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const am = dataStr[i*2] === '1' ? '出社' : 'テレワーク';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const pm = dataStr[i*2+1] === '1' ? '出社' : 'テレワーク';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>localStorage.setItem(`sch_${i}_am`, am);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>localStorage.setItem(`sch_${i}_pm`, pm);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch(e) { console.error("URL解析失敗"); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function copyToClipboard() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const url = document.getElementById('share-url-display').innerText;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>navigator.clipboard.writeText(url).then(() =&gt; alert('URLをコピーしました！'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = init;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
